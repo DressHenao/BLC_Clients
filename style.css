@@ -164,8 +164,11 @@ a {
 
 .hero-logo-wrap {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
+  text-align: center;
   z-index: 4;
   position: relative;
   margin-top: 0;
@@ -189,6 +192,16 @@ a {
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
+}
+
+.hero-subtitle {
+  font-size: clamp(15px, 1.6vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
 }
 
 /* Scroll-Down Cue anchored near bottom center of the intro screen */
@@ -746,4 +759,130 @@ a {
   margin-top: 20px !important;
   color: #000000;
   font-weight: 700;
+}
+
+/* ==========================================================================
+   Section: CASES (Monochrome Editorial Showcase)
+   ========================================================================== */
+
+.cases-section {
+  margin-top: clamp(72px, 9vw, 120px);
+}
+
+.cases-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.case-card {
+  background: #0e0e0e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-xl);
+  padding: clamp(28px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-4px);
+  border-color: #ffffff;
+  box-shadow: 0 20px 48px rgba(255, 255, 255, 0.08);
+}
+
+.case-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.case-num {
+  font-family: var(--font-sans);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.case-title {
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.case-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #c4c4c4;
+  margin: 0;
+  max-width: 82ch;
+}
+
+/* Case Media Galleries (Full Color, Zero Cropping) */
+.case-media-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.case-media-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+}
+
+.case-media-grid.cols-1 {
+  grid-template-columns: 1fr;
+  max-width: 880px;
+}
+
+.case-media-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.case-media-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: zoom-in;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.case-media-image:hover img {
+  transform: scale(1.02);
+}
+
+.case-video {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  display: block;
+  background: #000000;
+  object-fit: contain;
+  outline: none;
+}
+
+@media (max-width: 820px) {
+  .cases-grid {
+    gap: 22px;
+  }
+
+  .case-media-grid.cols-2 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .case-card-header {
+    flex-direction: column;
+    gap: 6px;
+  }
 }

@@ -95,8 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Pipeline Image Lightbox Modal
-  const stepImages = document.querySelectorAll('.pipeline-card-img-wrap img');
+  // 3. Pipeline & Case Image Lightbox Modal
+  const stepImages = document.querySelectorAll('.pipeline-card-img-wrap img, .case-media-item img');
   if (stepImages.length > 0) {
     let lightbox = document.querySelector('.image-lightbox');
     if (!lightbox) {
