@@ -185,6 +185,7 @@ a {
   max-width: 86vw;
   height: auto;
   display: block;
+  transform: translateX(clamp(10px, 1.8vw, 24px));
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
@@ -264,7 +265,7 @@ a {
 /* 9-Step Simplified Overview Timeline */
 .pipeline-overview-bar {
   width: 100%;
-  max-width: 960px;
+  max-width: 1060px;
   margin: 0 auto clamp(32px, 5vw, 54px);
   position: relative;
 }
@@ -383,7 +384,7 @@ a {
     scrollbar-width: thin;
   }
   .pipeline-track {
-    min-width: 760px;
+    min-width: 880px;
     padding: 16px 0 46px;
   }
   .pipeline-line {
@@ -735,4 +736,14 @@ a {
   font-size: clamp(15px, 1.35vw, 16.5px);
   color: #333333;
   line-height: 1.68;
+}
+
+.philosophy-text + .philosophy-text {
+  margin-top: 12px;
+}
+
+.philosophy-closing {
+  margin-top: 20px !important;
+  color: #000000;
+  font-weight: 700;
 }
